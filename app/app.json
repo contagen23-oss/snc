@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0d1620",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "package": "br.com.somnacity.app",
+      "versionCode": 3
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "br.com.somnacity.app",
+      "supportsTablet": true
+    },
+    "name": "Somnacity",
+    "orientation": "portrait",
+    "plugins": [
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "slug": "somnacity",
+    "splash": {
+      "backgroundColor": "#0d1620",
+      "image": "./assets/splash.png",
+      "resizeMode": "contain"
+    },
+    "userInterfaceStyle": "dark",
+    "version": "1.0.2"
+  }
+}
