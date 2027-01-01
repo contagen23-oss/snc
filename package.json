@@ -1,0 +1,1 @@
+{"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},"description":"Refatoração em React do Somnacity — radar da música ao vivo de Fortaleza","devDependencies":{"@vitejs/plugin-react":"^4.3.1","vite":"^5.4.0"},"name":"somnacity-react","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"0.1.0"}
