@@ -75,23 +75,31 @@ export function opcoesUnicas(eventos, campo) {
   );
 }
 
-/** Link do Google Maps: usa link_maps da API ou monta pela busca. */
+/**
+ * Link do Google Maps, igual ao site oficial: busca pelo nome do local +
+ * bairro (sem endereço), para abrir direto na ficha do lugar. O link_maps
+ * da API busca só o endereço e perde essa precisão, por isso não é usado.
+ */
 export function linkMaps(evento) {
-  if (evento.link_maps) return evento.link_maps;
-  const busca = [evento.endereco, evento.bairro, 'Fortaleza']
-    .filter(Boolean)
-    .join(', ');
+  const busca = evento.bairro
+    ? `${evento.local}, ${evento.bairro}`
+    : `${evento.local}, Fortaleza`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busca)}`;
 }
 
-/** Deep link do Uber com destino preenchido (endereço + bairro). */
+/**
+ * Deep link do Uber, igual ao site oficial: partida na localização atual
+ * (pickup=my_location), destino como "{local} - {endereco}, {bairro},
+ * Fortaleza, CE" e nickname com o nome do local, para abrir já com a
+ * rota montada. Colchetes literais nos parâmetros, como no oficial.
+ */
 export function linkUber(evento) {
-  const destino = [evento.local, evento.endereco, evento.bairro, 'Fortaleza']
-    .filter(Boolean)
-    .join(', ');
-  const params = new URLSearchParams({
-    action: 'setPickup',
-    'dropoff[formatted_address]': destino,
-  });
-  return `https://m.uber.com/ul/?${params.toString()}`;
+  const destino = evento.endereco
+    ? `${evento.local} - ${evento.endereco}, ${evento.bairro ? `${evento.bairro}, ` : ''}Fortaleza, CE`
+    : `${evento.local}, ${evento.bairro ? `${evento.bairro}, ` : ''}Fortaleza, CE`;
+  return (
+    'https://m.uber.com/ul/?action=setPickup&pickup=my_location' +
+    `&dropoff[formatted_address]=${encodeURIComponent(destino)}` +
+    `&dropoff[nickname]=${encodeURIComponent(evento.local)}`
+  );
 }
